@@ -1,0 +1,973 @@
+/* 폰트 설정 */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron&family=Noto+Sans+KR&family=Grand+Hotel&family=Fredoka:wght@400;500&display=swap');
+
+/* 기본 설정 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  color: white;
+  background: linear-gradient(135deg, #515BD4, #8134AF, #DD2A7B, #FEDA77, #F58529);
+  background-size: 100% 100%;
+}
+
+/* 섹션 제목 디자인 */
+.section-title {
+  position: absolute;
+  top: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Grand Hotel', cursive;
+  font-size: 3.5rem;
+  font-weight: normal;
+  z-index: 5;
+  opacity: 0.95;
+  letter-spacing: 2px;
+  color: #ffffff;
+}
+
+/* 공통 섹션 및 카드 스타일 */
+.page {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1;
+}
+
+.page.active {
+  display: flex;
+  overflow-y: auto;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 1);
+  color: #333;
+  backdrop-filter: blur(15px);
+  border-radius: 20px;
+  padding: 2rem 3rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  max-width: 700px;
+  text-align: center;
+  transform: translateX(-180px);
+}
+
+#home .glass-card {
+  padding: 3.5rem 5rem;
+  max-width: 850px;
+  transform: translateX(-220px);
+}
+
+/* 프로필 카드 */
+.profile-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.profile-main {
+  position: relative;
+  margin-bottom: 0.5rem;
+}
+
+.profile-card h2 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 2.2rem;
+}
+
+.profile-img {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  padding: 4px;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(45deg, #fbad50 0%, #f09433 20%, #e6683c 40%, #dc2743 65%, #cc2366 85%, #bc1888 100%) border-box;
+  border: 4px solid transparent;
+  object-fit: cover;
+  cursor: pointer;
+  animation: glow 2s ease-in-out infinite;
+}
+
+@keyframes glow {
+  0% { box-shadow: 0 0 10px rgba(255, 255, 255, 0.2); }
+  50% { box-shadow: 0 0 20px rgba(255, 255, 255, 0.5); }
+  100% { box-shadow: 0 0 10px rgba(255, 255, 255, 0.2); }
+}
+
+/* 프로필 정보 텍스트 */
+.info-icons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  align-items: flex-start;
+  margin-top: 0.8rem;
+}
+
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.info-item span {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 20px;
+}
+
+/* 연락처 및 SNS 링크 */
+.contact-links {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.contact-links a {
+  width: 60px;
+  height: 60px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: transform 0.3s;
+}
+
+.contact-links a:hover {
+  transform: scale(1.1);
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.contact-links img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+/* 자기소개 섹션 */
+.intro-card {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  max-width: 950px;
+  text-align: left;
+  padding: 2.5rem;
+  transform: translateX(-350px);
+}
+
+.intro-main {
+  flex-shrink: 0;
+}
+
+.intro-img {
+  width: 250px;
+  border-radius: 20px;
+  object-fit: cover;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.intro-text h2 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 2.2rem;
+  margin-bottom: 1rem;
+}
+
+.intro-text p {
+  font-family: 'Fredoka', 'Noto Sans KR', sans-serif;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  font-weight: 400;
+}
+
+/* 이미지 모달 (확대 보기) */
+#fullImageModal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.9);
+  justify-content: center;
+  align-items: center;
+  z-index: 1001;
+}
+
+#fullImageModal .modal-full-image {
+  max-width: 80vw;
+  max-height: 80vh;
+  border-radius: 20px;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+  object-fit: contain;
+  z-index: 1;
+}
+
+#fullImageModal .modal-close {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  font-size: 2.5rem;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 110000;
+  background: none;
+  border: none;
+}
+
+/* 모달 활성화 시 네비게이션 숨김 */
+body.modal-active .nav-bar {
+  display: none !important;
+}
+
+/* 플레이리스트 뉴모피즘 디자인 */
+#playlist {
+  background-color: #ffe8eb;
+  color: #fb3b64;
+}
+
+#playlist .back-btn {
+  position: absolute;
+  top: 40px;
+  left: 40px;
+  background: #ffe8eb;
+  border: none;
+  border-radius: 12px;
+  padding: 10px 20px;
+  color: #fb3b64;
+  font-weight: bold;
+  box-shadow: 6px 6px 12px #f0ced1, -6px -6px 12px #ffffff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  z-index: 10;
+}
+
+#playlist .back-btn:active {
+  box-shadow: inset 4px 4px 8px #f0ced1, inset -4px -4px 8px #ffffff;
+}
+
+.playlist-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4rem;
+  width: 100%;
+  max-width: 1200px;
+  height: auto;
+  min-height: 90vh;
+  flex-wrap: wrap;
+  padding: 80px 20px;
+}
+
+/* 왼쪽 플레이어 패널 */
+.playlist-left {
+  width: 380px;
+  height: 700px;
+  background: #ffe8eb;
+  border-radius: 50px;
+  padding: 40px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 18px 18px 30px #f0ced1, -18px -18px 30px #ffffff;
+  position: relative;
+  border: none;
+}
+
+.player-top-nav {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 30px;
+}
+
+.dropdown-icon {
+  width: 40px;
+  height: 40px;
+  background: #ffe8eb;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 5px 5px 10px #f0ced1, -5px -5px 10px #ffffff;
+  color: #fb3b64;
+}
+
+.player-title-info {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.player-title-info h2 {
+  font-size: 1.8rem;
+  margin: 0 0 8px 0;
+  color: #fb3b64;
+  font-weight: 700;
+}
+
+.player-title-info p {
+  font-size: 1.1rem;
+  color: #666;
+  font-weight: 500;
+  margin: 0;
+}
+
+/* 앨범 아트 및 진행 링 */
+.main-album-art-wrapper {
+  position: relative;
+  width: 240px;
+  height: 240px;
+  margin-bottom: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.progress-ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  transform: rotate(-90deg);
+  transform-origin: center;
+}
+
+.progress-ring__circle {
+  transition: stroke-dashoffset 0.1s;
+  stroke-linecap: round;
+}
+
+.main-album-art-bg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #ffe8eb;
+  box-shadow: 12px 12px 20px #f0ced1, -12px -12px 20px #ffffff;
+}
+
+.now-cover {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  object-fit: cover;
+  z-index: 2;
+  border: none;
+  box-shadow: inset 6px 6px 12px rgba(0, 0, 0, 0.1);
+  animation: none !important;
+}
+
+/* 재생/일시정지 아이콘 */
+.play-pause-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60px;
+  height: 60px;
+  background: #ffe8eb;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 8px 8px 15px #f0ced1, -8px -8px 15px #ffffff;
+  z-index: 10;
+  cursor: pointer;
+}
+
+.play-pause-icon img {
+  width: 25px;
+  height: 25px;
+}
+
+.timer-text {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 40px;
+  color: #666;
+}
+
+.playlist-owner {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #fb3b64;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 5px;
+}
+
+/* 오디오 컨트롤 버튼 */
+.main-controls {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 40px;
+}
+
+.control-btn {
+  width: 45px;
+  height: 45px;
+  background: #ffe8eb;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fb3b64;
+  font-size: 1.1rem;
+  cursor: pointer;
+  box-shadow: 6px 6px 12px #f0ced1, -6px -6px 12px #ffffff;
+  transition: all 0.2s ease;
+}
+
+.control-btn:active {
+  box-shadow: inset 4px 4px 8px #f0ced1, inset -4px -4px 8px #ffffff;
+}
+
+/* 다음 곡 정보 섹션 */
+.up-next-section {
+  font-size: 0.9rem;
+  color: #fb3b64;
+  margin: 0 0 10px 0;
+  font-weight: 700;
+}
+
+.up-next-track {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+}
+
+/* 오른쪽 플레이리스트 패널 */
+.playlist-right {
+  width: 400px;
+  height: 700px;
+  background: #ffe8eb;
+  border-radius: 50px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 18px 18px 30px #f0ced1, -18px -18px 30px #ffffff;
+  border: none;
+}
+
+.playlist-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.back-circle {
+  width: 35px;
+  height: 35px;
+  background: #ffe8eb;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 4px 4px 8px #f0ced1, -4px -4px 8px #ffffff;
+  color: #fb3b64;
+  cursor: pointer;
+}
+
+.playlist-header h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #fb3b64;
+  margin: 0;
+}
+
+.header-right {
+  display: flex;
+  gap: 15px;
+}
+
+.header-icon {
+  width: 35px;
+  height: 35px;
+  background: #ffe8eb;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 4px 4px 8px #f0ced1, -4px -4px 8px #ffffff;
+  color: #fb3b64;
+}
+
+/* 곡 리스트 스크롤 영역 */
+#trackList {
+  list-style: none;
+  overflow-y: auto;
+  flex: 1;
+  padding: 10px 5px;
+}
+
+#trackList::-webkit-scrollbar {
+  display: none;
+}
+
+#trackList li {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  margin-bottom: 25px;
+  border-radius: 20px;
+  background: #ffe8eb;
+  box-shadow: 8px 8px 16px #f0ced1, -8px -8px 16px #ffffff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+#trackList li:active {
+  box-shadow: inset 4px 4px 8px #f0ced1, inset -4px -4px 8px #ffffff;
+}
+
+#trackList li.active {
+  box-shadow: inset 6px 6px 12px #f0ced1, inset -6px -6px 12px #ffffff;
+}
+
+.thumb {
+  width: 50px;
+  height: 50px;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.text {
+  flex: 1;
+}
+
+.text strong {
+  display: block;
+  font-size: 1rem;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+.text small {
+  font-size: 0.85rem;
+  color: #999;
+}
+
+.track-dots {
+  color: #fb3b64;
+  opacity: 0.5;
+}
+
+/* 하단 미니 플레이어 */
+.mini-player {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  margin-top: 20px;
+  border-radius: 50px;
+  background: #ffe8eb;
+  box-shadow: inset 6px 6px 12px #f0ced1, inset -6px -6px 12px #ffffff;
+}
+
+.mini-art-wrapper {
+  position: relative;
+  width: 60px;
+  height: 60px;
+}
+
+.mini-art {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  box-shadow: 4px 4px 8px #f0ced1;
+}
+
+.mini-play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 25px;
+  height: 25px;
+  background: #ffe8eb;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 2px 2px 4px #f0ced1, -2px -2px 4px #ffffff;
+  font-size: 0.8rem;
+}
+
+.mini-info {
+  flex: 1;
+}
+
+.mini-info h4 {
+  font-size: 0.85rem;
+  color: #333;
+  margin: 0;
+}
+
+.mini-info p {
+  font-size: 0.75rem;
+  color: #999;
+  margin: 0;
+}
+
+.mini-controls {
+  display: flex;
+  gap: 15px;
+  color: #fb3b64;
+}
+
+/* 모달 및 팝업 공통 스타일 */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.9);
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.modal-content-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.modal-content {
+  max-width: 60%;
+  max-height: 60%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 20px;
+  box-shadow: 0 0 10px white;
+}
+
+.close {
+  position: absolute;
+  top: 20px;
+  right: 40px;
+  color: white;
+  font-size: 2rem;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* 네비게이션 바 (채팅/DM 스타일) */
+.nav-bar {
+  position: absolute;
+  bottom: 50%;
+  left: 62%;
+  transform: translateY(50%);
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+  z-index: 10;
+  max-width: 500px;
+}
+
+/* 메시지 로우 애니메이션 */
+.message-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  cursor: pointer;
+  position: relative;
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.msg-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.msg-reaction {
+  position: absolute;
+  bottom: -8px;
+  left: 10px;
+  background: white;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 12px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.msg-hint {
+  position: absolute;
+  top: -45px;
+  right: -10px;
+  color: #feda77;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+.message-row:hover {
+  transform: translateX(10px) scale(1.02);
+}
+
+.msg-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.msg-bubble {
+  background: linear-gradient(135deg, #A259FF 0%, #6C30FF 100%);
+  color: white;
+  padding: 16px 24px;
+  border-radius: 24px;
+  border-bottom-left-radius: 4px;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 16px;
+  line-height: 1.4;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.msg-bubble::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+}
+
+.message-row:hover .msg-bubble {
+  background: linear-gradient(135deg, #B37BFF 0%, #7D4DFF 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+/* 일상 섹션 레이아웃 (Day Off) */
+#day-off.active {
+  align-items: flex-start;
+}
+
+.day-off-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 5rem;
+  width: 100%;
+  max-width: 1800px;
+  height: auto;
+  min-height: 100%;
+  flex-wrap: wrap;
+  padding: 200px 40px 100px 40px;
+}
+
+/* 인스타그램 스타일 피드 포스트 */
+.insta-post {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  width: 520px;
+  height: auto;
+  min-height: 720px;
+  flex-shrink: 0;
+  color: #262626;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 2rem;
+}
+
+.post-header {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  gap: 10px;
+}
+
+.post-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid #dbdbdb;
+  object-fit: cover;
+}
+
+.post-username {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+/* 사진 캐러셀 스타일 */
+.post-carousel {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #fafafa;
+  overflow: hidden;
+}
+
+.carousel-track {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  transition: transform 0.3s ease-in-out;
+}
+
+.carousel-item {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+/* 캐러셀 이동 버튼 */
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.85);
+  border: none;
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 18px;
+  z-index: 2;
+  transition: background 0.2s, transform 0.2s;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.carousel-btn:hover {
+  background: rgba(255, 255, 255, 1);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.carousel-btn.prev {
+  left: 15px;
+}
+
+.carousel-btn.next {
+  right: 15px;
+}
+
+/* 포스트 정보 및 액션 버튼 */
+.post-info {
+  padding: 12px;
+}
+
+.post-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.actions-left {
+  display: flex;
+  gap: 16px;
+}
+
+/* Lucide 아이콘 모던 스타일 */
+.post-actions [data-lucide] {
+  width: 24px;
+  height: 24px;
+  stroke-width: 1.5;
+  color: #262626;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s;
+}
+
+.post-actions [data-lucide]:hover {
+  opacity: 0.7;
+  transform: scale(1.1);
+}
+
+.post-caption {
+  font-family: 'Fredoka', 'Noto Sans KR', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.hashtag {
+  color: #00376b;
+  font-weight: 500;
+}
+
+.post-caption strong {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  margin-right: 5px;
+}
+
+/* 범용 뒤로가기 버튼 */
+.back-btn {
+  position: absolute;
+  top: 30px;
+  left: 30px;
+  padding: 10px 20px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 30px;
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 100;
+}
+
+.back-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.05);
+}
